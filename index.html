@@ -202,8 +202,8 @@
       </div>
       <p>Toda contribuição ajuda a continuar criando novas receitas e ajudando mais pessoas a voltarem a comer doce sem medo.</p>
       <div class="pixbox">
-        <small>CHAVE PIX (CNPJ)</small>
-        <strong id="pix">70.287.644/0001-98</strong>
+        <small>CHAVE PIX (CELULAR)</small>
+        <strong id="pix" data-copy="71993929821">(71) 99392-9821</strong>
       </div>
       <button class="btn" id="copy">📋 Copiar chave Pix</button>
       <p class="warn">⚠️ Titular: <b>Miguel Brandão Farias</b> — Qualquer outra chave é GOLPE!</p>
@@ -312,7 +312,7 @@
     <div class="cols">
       <div><h5>🍯 Doce de Leite da Ana Clara</h5><p>Receitas de doce sem leite e sem açúcar, pra quem quer voltar a comer doce sem medo e junto com quem ama.</p></div>
       <div><h5>Navegação</h5><a href="#inicio">Início</a><a href="#sobre">Sobre</a><a href="#receita">Receita</a></div>
-      <div><h5>Doce de Leite da Ana Clara</h5><p>PIX: 70.287.644/0001-98</p><p>💰 Apenas R$14,99</p></div>
+      <div><h5>Doce de Leite da Ana Clara</h5><p>PIX (celular): (71) 99392-9821</p><p>💰 Apenas R$14,99</p></div>
     </div>
     <p class="copy">Feito com 💛 para quem ama um docinho</p>
   </div>
@@ -387,7 +387,8 @@
     a.href=document.getElementById('certCanvas').toDataURL('image/png');a.click();
   });
   document.getElementById('copy').addEventListener('click',function(){
-    navigator.clipboard.writeText(document.getElementById('pix').textContent.trim());
+    const pixEl=document.getElementById('pix');
+    navigator.clipboard.writeText(pixEl.dataset.copy||pixEl.textContent.trim()).catch(()=>{const r=document.createRange();r.selectNodeContents(pixEl);const s=getSelection();s.removeAllRanges();s.addRange(r);});
     this.textContent='✅ Chave copiada!';setTimeout(()=>this.textContent='📋 Copiar chave Pix',2000);
   });
 </script>
